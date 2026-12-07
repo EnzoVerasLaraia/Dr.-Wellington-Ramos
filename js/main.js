@@ -36,10 +36,11 @@
 
   // ---- Gerador de mensagem -----------------------------------------------
   const form = document.getElementById('builder');
-  const bolha = document.getElementById('preview');
+  const texto = document.getElementById('preview');
+  const bolha = texto && texto.closest('.chat__bubble');
   const ctaGerador = document.getElementById('builder-cta');
 
-  if (form && bolha && ctaGerador) {
+  if (form && texto && bolha && ctaGerador) {
     const ASSUNTOS = {
       avaliacao: 'quero agendar uma avaliação',
       dor: 'estou com dor de dente e preciso de atendimento',
@@ -74,23 +75,31 @@
 
     let troca;
     const renderizar = (animar) => {
-      const texto = compor();
-      ctaGerador.href = waUrl(texto);
-      if (bolha.textContent === texto) return;
+      const mensagem = compor();
+      ctaGerador.href = waUrl(mensagem);
+      if (texto.textContent === mensagem) return;
 
       clearTimeout(troca);
       if (!animar) {
         bolha.classList.remove('is-out');
-        bolha.textContent = texto;
+        texto.textContent = mensagem;
         return;
       }
       // Saída rápida, entrada um pouco mais lenta
       bolha.classList.add('is-out');
       troca = setTimeout(() => {
-        bolha.textContent = texto;
+        texto.textContent = mensagem;
         bolha.classList.remove('is-out');
       }, 120);
     };
+
+    // Hora no canto da bolha, como numa conversa de verdade
+    const hora = document.getElementById('preview-time');
+    if (hora) {
+      const agora = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      hora.textContent = agora();
+      setInterval(() => { hora.textContent = agora(); }, 30000);
+    }
 
     // Digitar o nome atualiza na hora; trocar de opção ganha a transição
     form.addEventListener('input', (event) => renderizar(event.target.type === 'radio'));
@@ -99,6 +108,86 @@
       ctaGerador.click();
     });
     renderizar(false);
+  }
+
+  // ---- Azulejos que giram -------------------------------------------------
+  // Nos painéis de Brasília, cada peça podia ser assentada em qualquer
+  // posição. Aqui a pessoa gira as peças com um toque (ou passando o mouse),
+  // e o mural do topo vira uma peça de vez em quando enquanto está na tela.
+  const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  const girar = (peca) => {
+    if (!peca || peca.hasAttribute('data-turning')) return;
+    const atual = parseFloat(getComputedStyle(peca).getPropertyValue('--r')) || 0;
+    peca.style.setProperty('--r', String(atual + 1));
+    if (reduzir.matches || typeof peca.animate !== 'function') return;
+
+    // A peça "sai" da parede, gira e assenta de novo
+    peca.setAttribute('data-turning', '');
+    const anim = peca.animate(
+      [
+        { scale: '1', boxShadow: '0 0 0 0 rgb(0 0 0 / 0)' },
+        { scale: '0.86', boxShadow: '0 14px 26px -10px rgb(0 0 0 / 0.35)', offset: 0.45 },
+        { scale: '1', boxShadow: '0 0 0 0 rgb(0 0 0 / 0)' },
+      ],
+      { duration: 640, easing: 'cubic-bezier(0.33, 1, 0.68, 1)' }
+    );
+    const soltar = () => peca.removeAttribute('data-turning');
+    anim.onfinish = soltar;
+    anim.oncancel = soltar;
+  };
+
+  const girarTodas = (painel) => {
+    painel.querySelectorAll('.tile').forEach((peca, i) => {
+      setTimeout(() => girar(peca), i * 70);
+    });
+  };
+
+  document.querySelectorAll('[data-tiles]').forEach((painel) => {
+    const emLinha = painel.closest('.treat__row');
+
+    // Toque ou clique: no mural gira a peça tocada; nos tratamentos, o painel todo
+    painel.addEventListener('click', (event) => {
+      if (emLinha) girarTodas(painel);
+      else girar(event.target.closest('.tile'));
+    });
+
+    if (!mouse.matches) return;
+    if (emLinha) {
+      // Passar o mouse sobre o tratamento gira o painel dele
+      emLinha.addEventListener('pointerenter', () => girarTodas(painel));
+    } else {
+      let ultima = null;
+      painel.addEventListener('pointerover', (event) => {
+        const peca = event.target.closest('.tile');
+        if (peca && peca !== ultima) girar(peca);
+        ultima = peca;
+      });
+      painel.addEventListener('pointerleave', () => { ultima = null; });
+    }
+  });
+
+  // O mural do topo se mexe sozinho, uma peça por vez, só enquanto aparece
+  const mural = document.querySelector('.mural[data-tiles]');
+  if (mural && 'IntersectionObserver' in window) {
+    const pecas = Array.from(mural.querySelectorAll('.tile'));
+    let naTela = false;
+    let anterior = -1;
+
+    new IntersectionObserver(([entrada]) => {
+      naTela = entrada.isIntersecting;
+    }).observe(mural);
+
+    setTimeout(() => {
+      setInterval(() => {
+        if (!naTela || document.hidden || reduzir.matches || pecas.length < 2) return;
+        let i;
+        do { i = Math.floor(Math.random() * pecas.length); } while (i === anterior);
+        anterior = i;
+        girar(pecas[i]);
+      }, 2600);
+    }, 1600);
   }
 
   // ---- Menu do celular ----------------------------------------------------
@@ -161,6 +250,37 @@
       atualizar();
     });
     alvos.forEach((alvo) => observador.observe(alvo));
+  }
+
+  // ---- Vídeo "como chegar" (Instagram) ------------------------------------
+  // O script do Instagram pesa e rastreia; só entra quando a pessoa chega
+  // perto da seção de endereço. Até lá (ou se falhar) fica o link do vídeo.
+  const video = document.querySelector('.band__video');
+  if (video) {
+    const carregarInstagram = () => {
+      if (window.instgrm && window.instgrm.Embeds) {
+        window.instgrm.Embeds.process();
+        return;
+      }
+      if (document.getElementById('ig-embed')) return;
+      const script = document.createElement('script');
+      script.id = 'ig-embed';
+      script.async = true;
+      script.src = 'https://www.instagram.com/embed.js';
+      document.body.appendChild(script);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const vigia = new IntersectionObserver((entradas) => {
+        if (entradas.some((e) => e.isIntersecting)) {
+          vigia.disconnect();
+          carregarInstagram();
+        }
+      }, { rootMargin: '600px 0px' });
+      vigia.observe(video);
+    } else {
+      carregarInstagram();
+    }
   }
 
   // ---- Ano no rodapé ------------------------------------------------------

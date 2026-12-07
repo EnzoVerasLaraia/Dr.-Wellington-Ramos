@@ -1,0 +1,14 @@
+Fotos do site
+
+Do Dr. Wellington (enviadas pelo cliente):
+  dr-wellington-retrato.jpg   retrato de dólmã preto (topo do site)
+  dr-wellington-raio-x.jpg    analisando radiografia (seção Sobre)
+  clinica-geral.jpg           em atendimento (tratamento Clínica geral)
+
+De banco de imagens gratuito (uso comercial permitido, sem atribuição obrigatória).
+São ilustrativas: não mostram pacientes reais do consultório.
+  estetica.jpg   Pexels  https://www.pexels.com/photo/7298633/  (licença Pexels)
+  botox.jpg      Pexels  https://www.pexels.com/photo/3808804/  (licença Pexels)
+
+Para trocar, salve a nova foto com o mesmo nome de arquivo (retrato vertical 4:5,
+por volta de 720x900; o retrato do topo é quadrado).

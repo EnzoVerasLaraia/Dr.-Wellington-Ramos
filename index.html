@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dentista na Ceilândia | Dr. Wellington Ramos, CRO/DF 17106</title>
   <meta name="description" content="Dr. Wellington Ramos, cirurgião-dentista na Ceilândia (CNM 02). Clínica geral, estética dental e botox. Agende sua avaliação pelo WhatsApp.">
-  <meta name="theme-color" content="#F7F8FB">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="format-detection" content="telephone=no">
 
   <meta property="og:type" content="website">
@@ -156,26 +156,30 @@
           </dl>
         </div>
 
-        <!-- Mural de azulejos: a foto do doutor entra na janela central -->
-        <div class="mural">
-          <span class="tile" style="--d:0" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-tooth"/></svg></span>
-          <span class="tile tile--inv" style="--d:1" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-quarter"/></svg></span>
-          <span class="tile tile--pale" style="--d:2" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-half"/></svg></span>
-          <span class="tile tile--inv" style="--d:3" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-smile"/></svg></span>
+        <!-- Mural de azulejos: a foto do doutor entra na janela central.
+             As peças giram ao toque, como nos painéis de Brasília, em que cada
+             azulejo podia ser assentado em qualquer posição. -->
+        <div class="hero__art">
+          <div class="mural" data-tiles>
+            <span class="tile" style="--d:0" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-tooth"/></svg></span>
+            <span class="tile tile--inv" style="--d:1" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-quarter"/></svg></span>
+            <span class="tile" style="--d:2" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-half"/></svg></span>
+            <span class="tile tile--inv" style="--d:3" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-smile"/></svg></span>
 
-          <div class="mural__window" style="--d:2">
-            <svg class="mural__fallback" viewBox="0 0 100 100" aria-hidden="true"><use href="#t-tooth"/></svg>
-            <img src="assets/img/dr-wellington.jpg" alt="Dr. Wellington Ramos, dentista na Ceilândia" width="900" height="900" fetchpriority="high" decoding="async" onerror="this.remove()">
+            <div class="mural__window" style="--d:2">
+              <svg class="mural__fallback" viewBox="0 0 100 100" aria-hidden="true"><use href="#t-tooth"/></svg>
+              <img src="assets/img/dr-wellington-retrato.jpg" alt="Dr. Wellington Ramos sorrindo, de dólmã preto" width="743" height="743" fetchpriority="high" decoding="async" onerror="this.remove()">
+            </div>
+
+            <span class="tile r90" style="--d:4" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-half"/></svg></span>
+            <span class="tile tile--inv" style="--d:5" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-tooth"/></svg></span>
+            <span class="tile r180" style="--d:6" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-quarter"/></svg></span>
+
+            <span class="tile" style="--d:4" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-smile"/></svg></span>
+            <span class="tile r180" style="--d:5" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-tooth"/></svg></span>
+            <span class="tile tile--inv r270" style="--d:6" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-quarter"/></svg></span>
+            <span class="tile" style="--d:7" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-dot"/></svg></span>
           </div>
-
-          <span class="tile r90" style="--d:4" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-half"/></svg></span>
-          <span class="tile tile--inv" style="--d:5" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-tooth"/></svg></span>
-          <span class="tile r180" style="--d:6" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-quarter"/></svg></span>
-
-          <span class="tile" style="--d:4" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-smile"/></svg></span>
-          <span class="tile tile--pale r180" style="--d:5" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-tooth"/></svg></span>
-          <span class="tile tile--inv r270" style="--d:6" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-quarter"/></svg></span>
-          <span class="tile" style="--d:7" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-dot"/></svg></span>
         </div>
       </div>
     </section>
@@ -190,27 +194,71 @@
 
         <ul class="treat">
           <li class="treat__row">
-            <span class="tile treat__tile" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-tooth"/></svg></span>
+            <figure class="treat__media" style="--pos: 50% 35%">
+              <img src="assets/img/clinica-geral.jpg" alt="Dr. Wellington Ramos durante um atendimento no consultório" width="505" height="631" loading="lazy" decoding="async">
+              <div class="treat__tiles" data-tiles aria-hidden="true">
+                <span class="tile tile--inv"><svg viewBox="0 0 100 100"><use href="#t-tooth"/></svg></span>
+                <span class="tile r90"><svg viewBox="0 0 100 100"><use href="#t-quarter"/></svg></span>
+              </div>
+            </figure>
             <h3 class="treat__name">Clínica geral</h3>
             <p class="treat__desc">Limpeza, restaurações, tratamento de cáries e dor de dente. A base para manter a boca saudável.</p>
+            <div class="treat__for">
+              <p class="treat__for-title">Indicado para</p>
+              <ul class="treat__list">
+                <li>Dor ou sensibilidade nos dentes</li>
+                <li>Gengiva que sangra ao escovar</li>
+                <li>Restauração quebrada ou caindo</li>
+                <li>Limpeza de rotina</li>
+              </ul>
+            </div>
             <a class="link-wa treat__link" href="https://wa.me/5561985622021" target="_blank" rel="noopener" data-wa data-cta="clinica-geral" data-msg="Olá, Dr. Wellington! Vim pelo site e quero agendar uma consulta de clínica geral.">
               <svg aria-hidden="true"><use href="#i-wa"/></svg>
               <span>Perguntar sobre clínica geral</span>
             </a>
           </li>
           <li class="treat__row">
-            <span class="tile tile--inv treat__tile" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-smile"/></svg></span>
+            <figure class="treat__media" style="--pos: 50% 45%">
+              <img src="assets/img/estetica.jpg" alt="Sorriso de perto, com dentes claros e alinhados" width="720" height="900" loading="lazy" decoding="async">
+              <div class="treat__tiles" data-tiles aria-hidden="true">
+                <span class="tile tile--inv"><svg viewBox="0 0 100 100"><use href="#t-smile"/></svg></span>
+                <span class="tile r270"><svg viewBox="0 0 100 100"><use href="#t-half"/></svg></span>
+              </div>
+            </figure>
             <h3 class="treat__name">Estética dental</h3>
             <p class="treat__desc">Clareamento e restaurações estéticas para ajustar cor, forma e proporção dos dentes.</p>
+            <div class="treat__for">
+              <p class="treat__for-title">Indicado para</p>
+              <ul class="treat__list">
+                <li>Dentes amarelados ou manchados</li>
+                <li>Dente lascado ou desgastado</li>
+                <li>Restauração escura aparecendo no sorriso</li>
+                <li>Dentes de tamanho ou formato desigual</li>
+              </ul>
+            </div>
             <a class="link-wa treat__link" href="https://wa.me/5561985622021" target="_blank" rel="noopener" data-wa data-cta="estetica" data-msg="Olá, Dr. Wellington! Vim pelo site e quero saber sobre estética dental.">
               <svg aria-hidden="true"><use href="#i-wa"/></svg>
               <span>Perguntar sobre estética</span>
             </a>
           </li>
           <li class="treat__row">
-            <span class="tile tile--pale treat__tile" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-quarter"/></svg></span>
+            <figure class="treat__media" style="--pos: 40% 35%">
+              <img src="assets/img/botox.jpg" alt="Mulher com a mão no rosto, sentindo dor na mandíbula" width="720" height="900" loading="lazy" decoding="async">
+              <div class="treat__tiles" data-tiles aria-hidden="true">
+                <span class="tile tile--inv r90"><svg viewBox="0 0 100 100"><use href="#t-half"/></svg></span>
+                <span class="tile"><svg viewBox="0 0 100 100"><use href="#t-dot"/></svg></span>
+              </div>
+            </figure>
             <h3 class="treat__name">Botox</h3>
             <p class="treat__desc">Toxina botulínica para aliviar o bruxismo e a tensão na mandíbula, e para suavizar linhas de expressão.</p>
+            <div class="treat__for">
+              <p class="treat__for-title">Indicado para</p>
+              <ul class="treat__list">
+                <li>Ranger ou apertar os dentes</li>
+                <li>Mandíbula tensa ou dolorida ao acordar</li>
+                <li>Linhas de expressão na testa e nos olhos</li>
+              </ul>
+            </div>
             <a class="link-wa treat__link" href="https://wa.me/5561985622021" target="_blank" rel="noopener" data-wa data-cta="botox" data-msg="Olá, Dr. Wellington! Vim pelo site e quero saber sobre botox.">
               <svg aria-hidden="true"><use href="#i-wa"/></svg>
               <span>Perguntar sobre botox</span>
@@ -223,15 +271,14 @@
     <!-- Sobre -->
     <section class="section about" id="sobre" aria-labelledby="sobre-title">
       <div class="wrap about__grid">
+        <figure class="about__portrait">
+          <img src="assets/img/dr-wellington-raio-x.jpg" alt="Dr. Wellington Ramos analisando uma radiografia no consultório" width="501" height="626" loading="lazy" decoding="async">
+        </figure>
+
         <div class="about__head">
           <h2 id="sobre-title">Dr. Wellington Ramos</h2>
           <p class="about__role">Cirurgião-dentista clínico geral, CRO/DF 17106</p>
         </div>
-
-        <figure class="about__quote">
-          <blockquote><p>“Transformo sorrisos.”</p></blockquote>
-          <figcaption>Na bio do Instagram, @dr.wellington_odonto_ceilandia</figcaption>
-        </figure>
 
         <div class="about__body">
           <p>Atende no CNM 02, na Ceilândia, com clínica geral, estética dental e botox. Cada tratamento começa por uma avaliação, para você entender o que vai ser feito e por quê.</p>
@@ -242,6 +289,40 @@
           </a>
         </div>
       </div>
+
+      <!-- Como funciona: a sequência real do atendimento, em azulejos -->
+      <div class="wrap journey">
+        <div class="journey__head">
+          <h3 class="journey__title" id="journey-title">Como funciona o atendimento</h3>
+          <p>Você sabe o que vai acontecer e quanto vai custar antes de qualquer procedimento.</p>
+        </div>
+        <ol class="journey__steps">
+          <li class="journey__step">
+            <span class="journey__n" aria-hidden="true">1</span>
+            <span class="tile tile--inv journey__glyph" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-dot"/></svg></span>
+            <h4 class="journey__name">Mensagem</h4>
+            <p class="journey__text">Você conta pelo WhatsApp o que está sentindo ou o que quer mudar, e recebe os horários disponíveis.</p>
+          </li>
+          <li class="journey__step">
+            <span class="journey__n" aria-hidden="true">2</span>
+            <span class="tile tile--inv journey__glyph" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-tooth"/></svg></span>
+            <h4 class="journey__name">Avaliação</h4>
+            <p class="journey__text">No consultório, o doutor examina dentes e gengiva e mostra o que encontrou.</p>
+          </li>
+          <li class="journey__step">
+            <span class="journey__n" aria-hidden="true">3</span>
+            <span class="tile journey__glyph" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-half"/></svg></span>
+            <h4 class="journey__name">Plano e orçamento</h4>
+            <p class="journey__text">Você recebe as opções de tratamento e o valor antes de começar.</p>
+          </li>
+          <li class="journey__step journey__step--inv">
+            <span class="journey__n" aria-hidden="true">4</span>
+            <span class="tile journey__glyph" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-smile"/></svg></span>
+            <h4 class="journey__name">Tratamento</h4>
+            <p class="journey__text">Com o plano aprovado por você, as sessões são marcadas pelo WhatsApp.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <!-- Mensagem pronta (conversão) -->
@@ -250,11 +331,6 @@
         <div class="book__intro">
           <h2 id="book-title">Sua mensagem pronta para enviar</h2>
           <p>Escolha o assunto e o melhor período. O WhatsApp abre com o texto escrito, e você revisa antes de enviar.</p>
-          <ol class="steps">
-            <li><span class="steps__n" aria-hidden="true">1</span>Escolha o assunto</li>
-            <li><span class="steps__n" aria-hidden="true">2</span>Envie pelo WhatsApp</li>
-            <li><span class="steps__n" aria-hidden="true">3</span>Receba os horários e confirme</li>
-          </ol>
         </div>
 
         <form class="form" id="builder" novalidate>
@@ -295,7 +371,10 @@
           </div>
           <div class="chat__body">
             <p class="chat__label" id="preview-label">Prévia da mensagem</p>
-            <p class="chat__bubble" id="preview" aria-live="polite" aria-labelledby="preview-label">Olá, Dr. Wellington! Vim pelo site e quero agendar uma avaliação.</p>
+            <p class="chat__bubble">
+              <span id="preview" aria-live="polite" aria-labelledby="preview-label">Olá, Dr. Wellington! Vim pelo site e quero agendar uma avaliação.</span>
+              <span class="chat__time" id="preview-time" aria-hidden="true"></span>
+            </p>
           </div>
           <div class="chat__foot">
             <a class="btn btn--primary btn--xl btn--block" id="builder-cta" href="https://wa.me/5561985622021" target="_blank" rel="noopener" data-wa data-cta="mensagem-pronta">
@@ -323,9 +402,25 @@
             </div>
           </details>
           <details class="faq__item">
+            <summary>Quanto custa o tratamento?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer">
+              <p>Depende do que o seu caso precisa. O orçamento é apresentado na avaliação, junto com as opções de tratamento, e nada começa sem a sua aprovação.</p>
+            </div>
+          </details>
+          <details class="faq__item">
             <summary>O que acontece na primeira consulta?<span class="faq__icon" aria-hidden="true"></span></summary>
             <div class="faq__answer">
               <p>O doutor examina dentes e gengiva, explica o que encontrou e apresenta as opções de tratamento e o orçamento antes de começar.</p>
+            </div>
+          </details>
+          <details class="faq__item">
+            <summary>Tenho medo de dentista. Como vai ser?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer">
+              <p>Conte isso já na sua mensagem. Na consulta, cada etapa é explicada antes de ser feita, e você pode tirar todas as dúvidas antes de decidir.</p>
+              <a class="link-wa" href="https://wa.me/5561985622021" target="_blank" rel="noopener" data-wa data-cta="faq-medo" data-msg="Olá, Dr. Wellington! Vim pelo site. Tenho um pouco de medo de dentista e queria conversar antes de agendar.">
+                <svg aria-hidden="true"><use href="#i-wa"/></svg>
+                <span>Conversar antes de agendar</span>
+              </a>
             </div>
           </details>
           <details class="faq__item">
@@ -362,7 +457,22 @@
           <h2 id="end-title">Consultório na CNM 02, Ceilândia</h2>
           <address>CNM 02, Bloco A, Lote 11, Sala 107<br>Ceilândia, Brasília/DF</address>
           <p>Horários combinados pelo WhatsApp, (61)&nbsp;98562-2021.</p>
+          <p class="band__hint">Primeira vez? O vídeo mostra o caminho até a sala.</p>
         </div>
+
+        <!-- Vídeo do Instagram: como chegar. O script do Instagram só carrega
+             quando a pessoa se aproxima desta seção (js/main.js). Sem ele,
+             fica o link para o vídeo. -->
+        <figure class="band__video">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYCnlGbOBAl/" data-instgrm-version="14">
+            <a class="band__video-link" href="https://www.instagram.com/p/DYCnlGbOBAl/" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-ig"/></svg>
+              <span>Ver o vídeo de como chegar no Instagram</span>
+            </a>
+          </blockquote>
+          <figcaption>Como chegar ao consultório, em vídeo</figcaption>
+        </figure>
+
         <div class="band__actions">
           <a class="btn btn--light btn--xl" id="band-cta" href="https://wa.me/5561985622021" target="_blank" rel="noopener" data-wa data-cta="endereco">
             <svg aria-hidden="true"><use href="#i-wa"/></svg>
